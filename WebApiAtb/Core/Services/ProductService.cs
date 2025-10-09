@@ -56,6 +56,15 @@ public class ProductService(AppDbATBContext atbContext,
             .ToListAsync();
         return model;
     }
+    public async Task<List<ProductItemModel>> ListByCategory(int categoryId)
+    {
+        var query = atbContext
+            .Products
+            .Where(x => !x.IsDeleted && x.CategoryId == categoryId);
+
+        var model = await mapper.ProjectTo<ProductItemModel>(query).ToListAsync();
+        return model;
+    }
 
     public async Task<ProductItemModel> Update(ProductUpdateModel model)
     {
