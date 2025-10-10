@@ -9,7 +9,7 @@ type Product = {
     id: number;
     name: string;
     price?: number;
-    image?: string;
+    productImages?: string[];
 
 };
 
@@ -62,8 +62,8 @@ export default function ProductsByCategoryScreen() {
             <View className="flex-row gap-3">
                 <Image
                     source={{
-                        uri: item.image
-                            ? `${API_BASE}/images/200_${item.image}`
+                        uri: item.productImages
+                            ? `${API_BASE}${item.productImages[0]}`
                             : `${API_BASE}/images/placeholder.png`,
                     }}
                     contentFit="cover"
